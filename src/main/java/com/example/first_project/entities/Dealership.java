@@ -1,6 +1,7 @@
 package com.example.first_project.entities;
 
 
+import jakarta.validation.constraints.Min;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,4 +25,12 @@ public class Dealership extends BaseAuditableDocument{
     private String city;
     private int totalServiceBays;
     private boolean active=true;
+
+
+    public Dealership(String normalizedCode, String name, String city, int i) {
+    this.code=normalizedCode;
+    this.name=name;
+    this.city=city;
+    this.totalServiceBays=i;
+    }
 }
