@@ -41,12 +41,12 @@ public class UserService {
 
     }
 
-    public List<User> getUsersByDealership(Dealership dealership, Role role){
-        if(!this.dealershipRepo.existsById(dealership.getId())){
+    public List<UserResponse> getUsersByDealership(String dealershipId, Role role){
+        if(!this.dealershipRepo.existsById(dealershipId)){
             throw new ResourceNotFoundException("The inputted dealership doesnt exists");
         }
-        List<User> users=(role!=null)?this.userRepo.findByDealershipIdAndRole(dealership.getId(),role):this.userRepo.findByDealershipId(dealership.getId());
-        return users;
+        List<User> users=(role!=null)?this.userRepo.findByDealershipIdAndRole(dealershipId,role):this.userRepo.findByDealershipId(dealershipId);
+        return users.stream().map(this::toResponse).toList();
     }
 
     private UserResponse toResponse(User u){
