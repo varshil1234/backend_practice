@@ -9,7 +9,10 @@ import java.util.Optional;
 
 public interface UserRepo extends MongoRepository<User,String> {
     Optional<User> findByDealershipIdAndEmail(String dealershipId, String email);
+
     boolean existsByDealershipIdAndEmail(String dealershipId, String email);
+
     List<User> findByDealershipId(String dealershipId);
+
     List<User> findByDealershipIdAndRole(String dealershipId, Role role);
 }
